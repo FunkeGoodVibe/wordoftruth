@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import CheckoutReturn from "./pages/CheckoutReturn.tsx";
 import AppStorePage from "./pages/AppStore.tsx";
+import WebApp from "./pages/WebApp.tsx";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { PromiseAudioProvider } from "@/hooks/usePromiseAudio";
 
@@ -26,6 +27,8 @@ const App = () => (
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/checkout/return" element={<CheckoutReturn />} />
             <Route path="/app" element={<AppStorePage />} />
+            <Route path="/webapp" element={<WebApp />} />
+            <Route path="/webapp/:tab" element={<WebApp />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
