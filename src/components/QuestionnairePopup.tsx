@@ -8,6 +8,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 
 const SURVEY_URL = "https://form.jotform.com/262603912130345";
 const STORAGE_KEY = "wol:survey";
@@ -28,8 +31,22 @@ const canShow = () => {
   return true;
 };
 
+const signupSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name").max(100),
+  email: z.string().trim().email("Please enter a valid email").max(255),
+});
+
 const QuestionnairePopup = ({ engaged, name }: { engaged: boolean; name?: string }) => {
   const [open, setOpen] = useState(false);
+  const [fullName, setFullName] = useState(name ?? "");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (name && !fullName) setFullName(name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name]);
 
   useEffect(() => {
     if (engaged && canShow()) {
@@ -43,9 +60,27 @@ const QuestionnairePopup = ({ engaged, name }: { engaged: boolean; name?: string
     setOpen(false);
   };
 
-  const take = () => {
+  const take = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = signupSchema.safeParse({ name: fullName, email });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check your details");
+      return;
+    }
+    setError("");
+    // Open the tab synchronously so pop-up blockers allow it.
+    const tab = window.open(SURVEY_URL, "_blank", "noopener,noreferrer");
+    setSaving(true);
+    const { error: dbError } = await supabase
+      .from("questionnaire_signups")
+      .insert({ name: parsed.data.name, email: parsed.data.email.toLowerCase() });
+    setSaving(false);
+    if (dbError) {
+      setError("We couldn't save your details just now. Please try again.");
+      return;
+    }
+    if (!tab) window.location.href = SURVEY_URL;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ status: "done" }));
-    window.open(SURVEY_URL, "_blank", "noopener,noreferrer");
     setOpen(false);
   };
 
@@ -69,14 +104,32 @@ const QuestionnairePopup = ({ engaged, name }: { engaged: boolean; name?: string
             Take our short questionnaire and get 10% off your first order when the app is released.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-2 pt-2">
-          <Button onClick={take} className="rounded-full h-11 shadow-soft">
-            Take the questionnaire
+        <form onSubmit={take} className="flex flex-col gap-2 pt-2 text-left">
+          <Input
+            aria-label="Your name"
+            placeholder="Your name"
+            value={fullName}
+            maxLength={100}
+            onChange={(e) => setFullName(e.target.value)}
+            className="rounded-full h-11"
+          />
+          <Input
+            aria-label="Your email"
+            type="email"
+            placeholder="Your email"
+            value={email}
+            maxLength={255}
+            onChange={(e) => setEmail(e.target.value)}
+            className="rounded-full h-11"
+          />
+          {error && <p className="text-sm text-destructive text-center">{error}</p>}
+          <Button type="submit" disabled={saving} className="rounded-full h-11 shadow-soft mt-1">
+            {saving ? "Saving…" : "Take the questionnaire"}
           </Button>
-          <Button variant="ghost" onClick={snooze} className="rounded-full h-10 hover:bg-primary/10">
+          <Button type="button" variant="ghost" onClick={snooze} className="rounded-full h-10 hover:bg-primary/10">
             Maybe later
           </Button>
-        </div>
+        </form>
       </DialogContent>
     </Dialog>
   );
