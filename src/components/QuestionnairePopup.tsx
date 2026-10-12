@@ -69,17 +69,20 @@ const QuestionnairePopup = ({ engaged, name }: { engaged: boolean; name?: string
     }
     setError("");
     // Open the tab synchronously so pop-up blockers allow it.
-    const tab = window.open(SURVEY_URL, "_blank", "noopener,noreferrer");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
     setSaving(true);
     const { error: dbError } = await supabase
       .from("questionnaire_signups")
       .insert({ name: parsed.data.name, email: parsed.data.email.toLowerCase() });
     setSaving(false);
     if (dbError) {
+      tab?.close();
       setError("We couldn't save your details just now. Please try again.");
       return;
     }
-    if (!tab) window.location.href = SURVEY_URL;
+    if (tab) tab.location.href = SURVEY_URL;
+    else window.location.href = SURVEY_URL;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ status: "done" }));
     setOpen(false);
   };
