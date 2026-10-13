@@ -1,0 +1,2 @@
+- The phone web app lives at /webapp/:tab (src/pages/WebApp.tsx, src/components/webapp/); community features stay inside it, so the main site stays community-free.
+- Questionnaire sign-ups are stored in questionnaire_signups (anon insert-only) before the Jotform tab opens, because Jotform answers can't be read by the site.
