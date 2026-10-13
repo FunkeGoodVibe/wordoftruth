@@ -34,8 +34,8 @@ const SignIn = () => {
     setMsg("");
     const { error } =
       mode === "in"
-        ? await supabase.auth.signInWithPassword(p.data)
-        : await supabase.auth.signUp({ ...p.data, options: { emailRedirectTo: `${window.location.origin}/webapp/community` } });
+        ? await supabase.auth.signInWithPassword({ email: p.data.email, password: p.data.password })
+        : await supabase.auth.signUp({ email: p.data.email, password: p.data.password, options: { emailRedirectTo: `${window.location.origin}/webapp/community` } });
     setBusy(false);
     if (error) setMsg(error.message);
     else if (mode === "up") setMsg("Check your email to confirm your account, then sign in.");

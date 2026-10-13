@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ClipboardList, Instagram, Shuffle, Sparkles } from "lucide-react";
+import { ClipboardList, ExternalLink, Instagram, Shuffle, Sparkles } from "lucide-react";
 import AffirmationCard from "@/components/AffirmationCard";
 import ImpactSection from "@/components/ImpactSection";
 import PromisesLibrary from "@/components/PromisesLibrary";
@@ -448,6 +448,15 @@ const Index = () => {
           >
             <ClipboardList className="h-4 w-4" strokeWidth={1.8} />
             <span>Take the questionnaire</span>
+          </a>
+          <a
+            href="https://words-of-life-mobile.calmrice18.chatgpt.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+          >
+            <ExternalLink className="h-4 w-4" strokeWidth={1.8} />
+            <span>Try out the prototype</span>
           </a>
         </div>
       </footer>
