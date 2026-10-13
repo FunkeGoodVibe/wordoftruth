@@ -43,10 +43,11 @@ const ImpactSection = ({ name }: ImpactSectionProps) => {
     {
       value: "📱",
       label: "In Development",
-      sub: "Coming soon to the App Store and Google Play",
+      sub: "Try it in your browser now — App Store and Google Play coming soon",
       teaserLabel: "Get the app",
       teaser: (
         <div className="flex flex-col gap-2">
+          <a href="/webapp" className="flex items-center justify-center rounded-full bg-primary text-primary-foreground px-3 h-9 text-xs font-medium shadow-soft">Open the web app</a>
           <a
             href={APP_STORE_URL}
             target="_blank"
