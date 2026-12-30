@@ -190,7 +190,7 @@ const Index = () => {
             {name ? <>Hello, <span className="italic gradient-text">{name}</span>.<br />You are more than the noise.</> : <>A moment to remember<br /><span className="italic gradient-text">who you are.</span></>}
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed">
-            In a world of mixed messages about your identity, pause with a Bible promise that reminds you of your worth, your belonging and who you are in God.
+            In a world of mixed messages about your identity, pause with a promise that reminds you of your real worth.
           </p>
           <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
             Add your name, complete a short feeling check-in, then turn over your personalised card. Afterwards, you can express interest in a card of your own.
