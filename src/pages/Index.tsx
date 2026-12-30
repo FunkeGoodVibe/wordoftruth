@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, ClipboardList, ExternalLink, Instagram, ShoppingBag, Shuffle, Sparkles } from "lucide-react";
+import { ChevronDown, ClipboardList, ExternalLink, HeartHandshake, Instagram, ShoppingBag, Shuffle, Sparkles } from "lucide-react";
 import AffirmationCard from "@/components/AffirmationCard";
 import CardInterestSection from "@/components/CardInterestSection";
 import { canExpressCardInterest } from "@/lib/cardJourney";
@@ -386,7 +386,7 @@ const Index = () => {
           </summary>
           <AppDownloadSection name={name} />
         </details>
-        <details className="group rounded-2xl border border-border/70 bg-card/60">
+        <details id="project-contact" className="group rounded-2xl border border-border/70 bg-card/60">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
             Get in touch
             <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -405,6 +405,43 @@ const Index = () => {
             <ShoppingBag aria-hidden="true" className="mr-2 h-4 w-4" /> Shop personalised cards
           </Button>
           <p id="store-link-status" className="mt-3 text-xs text-muted-foreground">Our online store link is coming soon. Purchases are not available here yet.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="project-support-title" className="relative z-10 mx-auto max-w-4xl px-6 pb-16 sm:px-12">
+        <div className="rounded-3xl border border-border/70 bg-card/60 px-7 py-10 text-center sm:px-12">
+          <HeartHandshake aria-hidden="true" className="mx-auto mb-5 h-7 w-7 text-primary" strokeWidth={1.5} />
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-muted-foreground">Help this project grow</p>
+          <h2 id="project-support-title" className="font-display text-3xl leading-tight sm:text-4xl">Be part of <span className="italic gradient-text">Words of Life.</span></h2>
+          <p className="mx-auto mt-5 max-w-lg leading-relaxed text-muted-foreground">Help us share encouragement that affirms people's identity and worth. Choose how you'd like to support the project, entirely voluntarily.</p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="flex flex-col rounded-2xl border border-primary/20 bg-background/60 p-6">
+              <h3 className="font-display text-2xl">Give voluntary support</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Contribute any amount you choose. Giving is optional and does not provide ownership or financial returns.</p>
+              <Button size="lg" disabled className="mt-6 min-h-12 w-full whitespace-normal rounded-full px-4" aria-describedby="support-payment-status">Contributions coming soon</Button>
+              <p id="support-payment-status" className="mt-3 text-xs leading-relaxed text-muted-foreground">Contributions aren't available yet. Our payment service needs reconnecting before we can accept support.</p>
+            </div>
+            <div className="flex flex-col rounded-2xl border border-border/70 bg-background/60 p-6">
+              <h3 className="font-display text-2xl">Discuss investment</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Interested in helping shape the project's future? Get in touch to explore potential investment or share your skills.</p>
+              <Button
+            variant="outline"
+            size="lg"
+            className="mt-6 min-h-12 w-full whitespace-normal rounded-full px-4"
+            aria-controls="project-contact"
+            onClick={() => {
+              const contact = document.getElementById("project-contact") as HTMLDetailsElement | null;
+              if (!contact) return;
+              contact.open = true;
+              contact.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+              contact.querySelector<HTMLInputElement>("#contact-name")?.focus({ preventScroll: true });
+            }}
+          >
+            Enquire about investing
+          </Button>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">A conversation, not a commitment or investment offer. No financial returns are promised.</p>
+            </div>
+          </div>
         </div>
       </section>
 
