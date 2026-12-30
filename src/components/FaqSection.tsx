@@ -3,20 +3,20 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    q: "What exactly is Words of Life?",
-    a: "A collection of 365 thoughtfully written promises — one for each day — presented to you in a popup notification in your mobile app — designed to offer a quiet word of encouragement, peace, or guidance whenever you need it.",
+    q: "How do I pre-order a personalised affirmation card?",
+    a: "Pre-orders will be handled through our Etsy store. The direct listing link will be added here shortly. Check the Etsy listing for the price, available personalisation and dispatch information before placing your order.",
   },
   {
-    q: "How do I use the daily card draw?",
-    a: "Simply download the Words of Life app in the App or Google Play store. A personalised affirmation in the form of a single promise will be revealed to you. Sit with it, breathe, and let it shape your day. You can draw again anytime you'd like a new word.",
+    q: "Can I see a personalised promise before ordering?",
+    a: "Yes. Open the free digital card experience on this page, type your name and draw a Bible promise. You can draw up to three digital cards a day. The digital preview is for inspiration; see the Etsy listing for the physical product details.",
   },
   {
-    q: "Are the physical cards available, in addition to the mobile app?",
-    a: "The mobile app lets you experience the promises digitally. Currently we are working on a Limited Edition physical deck — perfect for gifting or keeping by your bedside. Watch this space!",
+    q: "How can I enter to win a personalised card?",
+    a: "Prize draw entries are not open yet. The entry form, closing date, eligibility and full rules will be published here before entries open. Drawing a free digital card does not enter you into the prize draw.",
   },
   {
-    q: "How much does it cost?",
-    a: "The app is free whilst in prototype phase. If it has been a blessing to you, you can donate any amount of your choosing on our website as we build out the product",
+    q: "Is the mobile app available?",
+    a: "The Words of Life app is in development, and App Store and Google Play releases are coming soon. Our current focus is personalised physical affirmation cards, with a free digital experience you can explore here.",
   },
 ];
 

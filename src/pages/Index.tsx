@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ClipboardList, ExternalLink, Instagram, Shuffle, Sparkles } from "lucide-react";
 import AffirmationCard from "@/components/AffirmationCard";
-import ImpactSection from "@/components/ImpactSection";
+import CardShopSection from "@/components/CardShopSection";
 import PromisesLibrary from "@/components/PromisesLibrary";
 import AppDownloadSection from "@/components/AppDownloadSection";
 import DonateSection from "@/components/DonateSection";
@@ -10,7 +10,6 @@ import ContactSection from "@/components/ContactSection";
 import FaqSection from "@/components/FaqSection";
 import ParablesSection from "@/components/ParablesSection";
 import ListenButton from "@/components/ListenButton";
-import QuestionnairePopup from "@/components/QuestionnairePopup";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -145,44 +144,8 @@ const Index = () => {
   }, [drawsLeft, recordDraw, savedFeeling]);
 
   useEffect(() => {
-    document.title = "Daily Affirmations — Draw Your Card";
+    document.title = "Words of Life — Personalised Affirmation Cards";
   }, []);
-
-  // Questionnaire pop-up: shown once the visitor has engaged.
-  const [engaged, setEngaged] = useState(false);
-  useEffect(() => {
-    if (!revealed || engaged) return;
-    const t = window.setTimeout(() => setEngaged(true), 3000);
-    return () => window.clearTimeout(t);
-  }, [revealed, engaged]);
-  useEffect(() => {
-    let timeUp = false;
-    let scrolled = false;
-    const check = () => {
-      if (timeUp && scrolled) setEngaged(true);
-    };
-    const t = window.setTimeout(() => {
-      timeUp = true;
-      check();
-    }, 60000);
-    const onScroll = () => {
-      if (window.scrollY > window.innerHeight) {
-        scrolled = true;
-        check();
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  const today = new Date().toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -205,12 +168,16 @@ const Index = () => {
           <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
           <span className="tracking-tight">Words of Life</span>
         </div>
-        <p className="hidden sm:block text-xs uppercase tracking-[0.35em] text-muted-foreground">
-          {today}
-        </p>
+        <nav aria-label="Main navigation" className="flex items-center gap-4 text-sm sm:gap-7">
+          <a href="#pre-order" className="text-primary hover:underline">Pre-order</a>
+          <a href="#prize-draw" className="text-muted-foreground hover:text-primary">Prize draw</a>
+        </nav>
       </header>
 
-      {/* Hero / Card */}
+      <CardShopSection />
+
+      <details id="digital-experience" className="relative z-10 mx-auto max-w-5xl px-6 py-8 sm:px-12">
+        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 font-display text-xl text-center">Explore the free digital card experience</summary>
       <section className="relative z-10 flex flex-col items-center justify-center px-6 pt-6 pb-20 sm:pt-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -219,9 +186,9 @@ const Index = () => {
           className="text-center max-w-2xl mb-10 sm:mb-14 space-y-5"
         >
           <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">
-            A daily ritual
+            A free moment of encouragement
           </p>
-          <h1 className="font-display text-5xl sm:text-7xl leading-[1.05] text-balance">
+          <h2 className="font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
             {name ? (
               <>
                 Hello, <span className="italic gradient-text">{name}</span>.
@@ -233,9 +200,9 @@ const Index = () => {
                 <br className="hidden sm:block" /> One small truth.
               </>
             )}
-          </h1>
+          </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-md mx-auto leading-relaxed">
-            Draw a card whenever you need a quiet word from yourself. It will be waiting.
+            Try a personalised Bible promise here. This free digital experience is separate from ordering a physical card or entering the prize draw.
           </p>
 
           <motion.div
@@ -414,14 +381,16 @@ const Index = () => {
         </div>
       </section>
 
-      <ImpactSection name={name} />
       <PromisesLibrary name={name} />
       <ParablesSection name={name} />
+      </details>
+      <FaqSection />
+      <details className="relative z-10 mx-auto max-w-5xl px-6 pb-12 sm:px-12">
+        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 text-center font-display text-xl">The app in development & supporting Words of Life</summary>
       <AppDownloadSection name={name} />
       <DonateSection />
+      </details>
       <ContactSection />
-      <FaqSection />
-      <QuestionnairePopup engaged={engaged} name={name} />
 
       {/* Footer */}
       <footer className="relative z-10 px-6 pb-10 text-center space-y-4">
