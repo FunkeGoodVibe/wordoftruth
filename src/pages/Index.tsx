@@ -6,7 +6,6 @@ import CardInterestSection from "@/components/CardInterestSection";
 import { canExpressCardInterest } from "@/lib/cardJourney";
 import PromisesLibrary from "@/components/PromisesLibrary";
 import AppDownloadSection from "@/components/AppDownloadSection";
-import DonateSection from "@/components/DonateSection";
 import ContactSection from "@/components/ContactSection";
 import FaqSection from "@/components/FaqSection";
 import ParablesSection from "@/components/ParablesSection";
@@ -378,16 +377,10 @@ const Index = () => {
         )}
       </section>
       {experienceComplete && interestOpen && <CardInterestSection name={name} />}
-      <details className="relative z-10 mx-auto max-w-5xl px-6 py-8 sm:px-12">
-        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 font-display text-xl text-center">Explore more promises &amp; personalised parables</summary>
-      <PromisesLibrary name={name} />
-      <ParablesSection name={name} />
-      </details>
       <FaqSection />
       <details className="relative z-10 mx-auto max-w-5xl px-6 pb-12 sm:px-12">
-        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 text-center font-display text-xl">The app in development & supporting Words of Life</summary>
+        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 text-center font-display text-xl">The app in development</summary>
       <AppDownloadSection name={name} />
-      <DonateSection />
       </details>
       <ContactSection />
 
@@ -427,6 +420,11 @@ const Index = () => {
             <span>Try out the prototype</span>
           </a>
         </div>
+        <details className="mx-auto max-w-5xl pt-2">
+          <summary className="cursor-pointer text-xs text-muted-foreground transition-colors hover:text-primary">Explore more promises &amp; personalised parables</summary>
+          <PromisesLibrary name={name} />
+          <ParablesSection name={name} />
+        </details>
       </footer>
     </main>
   );
