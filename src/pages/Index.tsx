@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ClipboardList, ExternalLink, Instagram, Shuffle, Sparkles } from "lucide-react";
+import { ChevronDown, ClipboardList, ExternalLink, Instagram, ShoppingBag, Shuffle, Sparkles } from "lucide-react";
 import AffirmationCard from "@/components/AffirmationCard";
 import CardInterestSection from "@/components/CardInterestSection";
 import { canExpressCardInterest } from "@/lib/cardJourney";
@@ -378,11 +378,35 @@ const Index = () => {
       </section>
       {experienceComplete && interestOpen && <CardInterestSection name={name} />}
       <FaqSection />
-      <details className="relative z-10 mx-auto max-w-5xl px-6 pb-12 sm:px-12">
-        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 text-center font-display text-xl">The app in development</summary>
-      <AppDownloadSection name={name} />
-      </details>
-      <ContactSection />
+      <div className="relative z-10 mx-auto max-w-3xl space-y-3 px-6 pb-12 sm:px-12">
+        <details className="group rounded-2xl border border-border/70 bg-card/60">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+            The app in development
+            <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+          </summary>
+          <AppDownloadSection name={name} />
+        </details>
+        <details className="group rounded-2xl border border-border/70 bg-card/60">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+            Get in touch
+            <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+          </summary>
+          <ContactSection />
+        </details>
+      </div>
+
+      <section aria-labelledby="own-card-title" className="relative z-10 mx-auto max-w-4xl px-6 pb-16 sm:px-12">
+        <div className="rounded-3xl border border-primary/20 bg-card/80 px-7 py-10 text-center shadow-soft sm:px-12 sm:py-12">
+          <ShoppingBag aria-hidden="true" className="mx-auto mb-5 h-7 w-7 text-primary" strokeWidth={1.5} />
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-muted-foreground">A reminder beyond this moment</p>
+          <h2 id="own-card-title" className="font-display text-3xl leading-tight sm:text-4xl">Make this encouragement <span className="italic gradient-text">your own.</span></h2>
+          <p className="mx-auto mt-5 max-w-lg leading-relaxed text-muted-foreground">A personalised affirmation card is a reminder of your worth and belonging that you can keep close, or share with someone you love.</p>
+          <Button size="lg" disabled className="mt-7 min-h-12 w-full rounded-full px-8 sm:w-auto" aria-describedby="store-link-status">
+            <ShoppingBag aria-hidden="true" className="mr-2 h-4 w-4" /> Shop personalised cards
+          </Button>
+          <p id="store-link-status" className="mt-3 text-xs text-muted-foreground">Our online store link is coming soon. Purchases are not available here yet.</p>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="relative z-10 px-6 pb-10 text-center space-y-4">
