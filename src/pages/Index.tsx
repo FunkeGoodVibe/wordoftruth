@@ -7,6 +7,7 @@ import { canExpressCardInterest } from "@/lib/cardJourney";
 import PromisesLibrary from "@/components/PromisesLibrary";
 import AppDownloadSection from "@/components/AppDownloadSection";
 import ContactSection from "@/components/ContactSection";
+import DonateSection from "@/components/DonateSection";
 import FaqSection from "@/components/FaqSection";
 import ParablesSection from "@/components/ParablesSection";
 import ListenButton from "@/components/ListenButton";
@@ -418,8 +419,7 @@ const Index = () => {
             <div className="flex flex-col rounded-2xl border border-primary/20 bg-background/60 p-6">
               <h3 className="font-display text-2xl">Give voluntary support</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Contribute any amount you choose. Giving is optional and does not provide ownership or financial returns.</p>
-              <Button size="lg" disabled className="mt-6 min-h-12 w-full whitespace-normal rounded-full px-4" aria-describedby="support-payment-status">Contributions coming soon</Button>
-              <p id="support-payment-status" className="mt-3 text-xs leading-relaxed text-muted-foreground">Contributions aren't available yet. Our payment service needs reconnecting before we can accept support.</p>
+              <DonateSection compact />
             </div>
             <div className="flex flex-col rounded-2xl border border-border/70 bg-background/60 p-6">
               <h3 className="font-display text-2xl">Discuss investment</h3>

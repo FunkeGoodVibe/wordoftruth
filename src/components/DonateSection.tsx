@@ -4,7 +4,7 @@ import { Heart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useStripeCheckout } from "@/hooks/useStripeCheckout";
-import { isPaymentsConfigured } from "@/lib/stripe";
+import { getStripeEnvironment, isPaymentsConfigured } from "@/lib/stripe";
 
 const PRESETS = [5, 10, 25, 50];
 // Stripe's minimum charge is 50p.
@@ -15,7 +15,7 @@ const formatGbp = (cents: number) => {
   return `£${Number.isInteger(pounds) ? pounds : pounds.toFixed(2)}`;
 };
 
-const DonateSection = () => {
+const DonateSection = ({ compact = false }: { compact?: boolean }) => {
   const [amountStr, setAmountStr] = useState("");
   const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
   const paymentsReady = isPaymentsConfigured();
@@ -33,7 +33,7 @@ const DonateSection = () => {
   };
 
   return (
-    <section id="donate" className="relative z-10 px-6 sm:px-12 py-20 sm:py-28">
+    <section id="donate" className={compact ? "relative z-10 mt-5" : "relative z-10 px-6 sm:px-12 py-20 sm:py-28"}>
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -41,6 +41,7 @@ const DonateSection = () => {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-2xl mx-auto text-center space-y-6"
       >
+        {!compact && <>
         <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Voluntary donation</p>
         <h2 className="font-display text-4xl sm:text-5xl leading-tight text-balance">
           Give <span className="italic gradient-text">any amount</span>, give a little hope.
@@ -49,6 +50,7 @@ const DonateSection = () => {
           The app is yours, freely. If it has met you in a quiet moment, consider a donation of
           whatever feels right to you.
         </p>
+        </>}
 
         <div className="pt-2 space-y-4">
           <div className="relative max-w-[200px] mx-auto">
@@ -103,6 +105,9 @@ const DonateSection = () => {
                 Donations aren't open just yet — they'll go live as soon as the payment setup is
                 complete.
               </p>
+            )}
+            {paymentsReady && getStripeEnvironment() === "sandbox" && (
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Test contributions only — no real money is collected.</p>
             )}
             {paymentsReady && amountStr.trim() !== "" && !isValid && (
               <p className="mt-4 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
