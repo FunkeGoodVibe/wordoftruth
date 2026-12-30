@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ClipboardList, ExternalLink, Instagram, Shuffle, Sparkles } from "lucide-react";
 import AffirmationCard from "@/components/AffirmationCard";
-import CardShopSection from "@/components/CardShopSection";
+import CardInterestSection from "@/components/CardInterestSection";
+import { canExpressCardInterest } from "@/lib/cardJourney";
 import PromisesLibrary from "@/components/PromisesLibrary";
 import AppDownloadSection from "@/components/AppDownloadSection";
 import DonateSection from "@/components/DonateSection";
@@ -52,6 +53,9 @@ const Index = () => {
   const [feeling, setFeeling] = useState("");
   const [savedFeeling, setSavedFeeling] = useState("");
   const [feelingSaved, setFeelingSaved] = useState(false);
+
+  const [interestOpen, setInterestOpen] = useState(false);
+  const experienceComplete = canExpressCardInterest(name, feelingSaved, savedFeeling, revealed && !!current);
 
   const drawsLeft = Math.max(0, MAX_DRAWS_PER_DAY - drawCount);
 
@@ -125,12 +129,12 @@ const Index = () => {
   }, [nameInput]);
 
   const handleDraw = useCallback(() => {
-    if (!revealed && drawsLeft > 0) {
+    if (!revealed && drawsLeft > 0 && name && feelingSaved && savedFeeling.trim()) {
       setCurrent(drawRandom(null, savedFeeling));
       setRevealed(true);
       recordDraw();
     }
-  }, [revealed, drawsLeft, recordDraw, savedFeeling]);
+  }, [revealed, drawsLeft, recordDraw, savedFeeling, name, feelingSaved]);
 
   const handleNew = useCallback(() => {
     if (drawsLeft <= 0) return;
@@ -144,7 +148,7 @@ const Index = () => {
   }, [drawsLeft, recordDraw, savedFeeling]);
 
   useEffect(() => {
-    document.title = "Words of Life — Personalised Affirmation Cards";
+    document.title = "Words of Life — A Promise for Who You Are";
   }, []);
 
   return (
@@ -169,16 +173,11 @@ const Index = () => {
           <span className="tracking-tight">Words of Life</span>
         </div>
         <nav aria-label="Main navigation" className="flex items-center gap-4 text-sm sm:gap-7">
-          <a href="#pre-order" className="text-primary hover:underline">Pre-order</a>
-          <a href="#prize-draw" className="text-muted-foreground hover:text-primary">Prize draw</a>
+          <a href="#digital-experience" className="text-primary hover:underline">Your moment</a>
         </nav>
       </header>
 
-      <CardShopSection />
-
-      <details id="digital-experience" className="relative z-10 mx-auto max-w-5xl px-6 py-8 sm:px-12">
-        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 font-display text-xl text-center">Explore the free digital card experience</summary>
-      <section className="relative z-10 flex flex-col items-center justify-center px-6 pt-6 pb-20 sm:pt-10">
+      <section id="digital-experience" className="relative z-10 flex flex-col items-center justify-center px-6 pt-8 pb-16 sm:pt-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -186,23 +185,16 @@ const Index = () => {
           className="text-center max-w-2xl mb-10 sm:mb-14 space-y-5"
         >
           <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">
-            A free moment of encouragement
+            Your identity. Not the world’s noise.
           </p>
-          <h2 className="font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
-            {name ? (
-              <>
-                Hello, <span className="italic gradient-text">{name}</span>.
-                <br className="hidden sm:block" /> One card. One breath.
-              </>
-            ) : (
-              <>
-                One card. <span className="italic gradient-text">One breath.</span>
-                <br className="hidden sm:block" /> One small truth.
-              </>
-            )}
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-md mx-auto leading-relaxed">
-            Try a personalised Bible promise here. This free digital experience is separate from ordering a physical card or entering the prize draw.
+          <h1 className="font-display text-4xl sm:text-6xl leading-[1.08] text-balance">
+            {name ? <>Hello, <span className="italic gradient-text">{name}</span>.<br />You are more than the noise.</> : <>A moment to remember<br /><span className="italic gradient-text">who you are.</span></>}
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed">
+            In a world of mixed messages about your identity, pause with a Bible promise that reminds you of your worth, your belonging and who you are in God.
+          </p>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+            Add your name, complete a short feeling check-in, then turn over your personalised card. Afterwards, you can express interest in a card of your own.
           </p>
 
           <motion.div
@@ -235,7 +227,6 @@ const Index = () => {
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
               <motion.div
-                aria-hidden
                 animate={
                   name
                     ? {}
@@ -309,7 +300,7 @@ const Index = () => {
               </motion.div>
             ) : (
               <p className="text-xs text-muted-foreground italic text-center">
-                Save how you feel, and your card will be chosen for it.
+                Your feeling check-in: share what’s on your mind, then save it to choose a card for this moment.
               </p>
             )}
           </div>
@@ -334,12 +325,13 @@ const Index = () => {
               <Button
                 size="lg"
                 onClick={handleDraw}
-                disabled={drawsLeft === 0}
+                disabled={drawsLeft === 0 || !name || !feelingSaved || !savedFeeling.trim()}
                 className="rounded-full px-8 h-12 text-base font-medium shadow-soft"
               >
                 <Sparkles className="mr-2 h-4 w-4" strokeWidth={2} />
                 Draw your card
               </Button>
+              {drawsLeft > 0 && (!name || !feelingSaved || !savedFeeling.trim()) && <p className="text-xs text-muted-foreground text-center max-w-xs">Add your name and save your feeling check-in before drawing your card.</p>}
               {drawsLeft === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center max-w-xs">
                   That's all three cards for today. Come back tomorrow for a fresh word.
@@ -379,8 +371,15 @@ const Index = () => {
             </motion.div>
           )}
         </div>
+        {experienceComplete && (
+          <Button className="mt-8 rounded-full px-7 h-12" variant="outline" onClick={() => setInterestOpen(true)}>
+            Continue to your own card
+          </Button>
+        )}
       </section>
-
+      {experienceComplete && interestOpen && <CardInterestSection name={name} />}
+      <details className="relative z-10 mx-auto max-w-5xl px-6 py-8 sm:px-12">
+        <summary className="cursor-pointer rounded-2xl border border-border/70 bg-card/60 px-6 py-5 font-display text-xl text-center">Explore more promises &amp; personalised parables</summary>
       <PromisesLibrary name={name} />
       <ParablesSection name={name} />
       </details>

@@ -36,6 +36,28 @@ export type Database = {
         }
         Relationships: []
       }
+      card_interest: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       direct_messages: {
         Row: {
           body: string
